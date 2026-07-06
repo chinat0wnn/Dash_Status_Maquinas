@@ -1,0 +1,20 @@
+# Planilhas com dados da empresa / sensíveis
+Formatado_maquinas.xlsx
+
+# Cache e arquivos compilados do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambientes virtuais (caso venha a criar um no futuro)
+.venv/
+venv/
+env/
+ENV/
+
+# Variáveis de ambiente
+.env
+
+# Arquivos de sistema operacional (Mac/Windows)
+.DS_Store
+Thumbs.db
