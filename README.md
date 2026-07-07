@@ -4,28 +4,40 @@ Este é um projeto para visualização e controle da depreciação de máquinas 
 
 ## Funcionalidades
 - Visão geral sobre o status de depreciação e garantias dos ativos.
-- Indicadores (Cards) informando as categorias: "Já Depreciadas", "Depreciam este ano", "Fora de Depreciação" e "Na Garantia".
-- Gráfico de pizza mostrando a distribuição.
-- Tabela interativa detalhada dos ativos não baixados e não em manutenção.
+- Filtros dinâmicos em cascata por Bloco e Departamento (com mapeamento e unificação automática no backend).
+- Indicadores (Cards) informando as categorias e resumo em "Semaforo" das prioridades (0, 1 e 2).
+- Tabela interativa detalhada dos ativos.
+
+## Nova Arquitetura Cloud (Azure)
+O projeto foi refatorado para uma arquitetura "Serverless" ideal para o plano Free do Azure:
+- **Frontend (Azure Static Web Apps):** Todo o visual (`index.html`, JS, CSS) vive na pasta `frontend/`. Não depende de servidor e consulta a API via `fetch`.
+- **Backend (Azure App Service):** A API em Python (`api.py`) foi movida para a pasta `backend/`. Ela lê a planilha *uma única vez* na inicialização (cache em RAM) para máxima performance, servindo apenas JSON na rota `/api/dados`.
 
 ## Pré-requisitos e Execução
 
-As seguintes bibliotecas Python são necessárias para rodar o painel:
-- `dash`
+As seguintes bibliotecas Python são necessárias para rodar o backend da API:
+- `flask`
+- `flask-cors`
 - `pandas`
-- `plotly`
-- `openpyxl` (para a leitura de planilhas Excel)
+- `openpyxl`
 
-Para instalar as dependências, execute:
+Para instalar as dependências, execute no terminal:
 ```bash
-pip install dash pandas plotly openpyxl
+pip install flask flask-cors pandas openpyxl
 ```
 
-Após instalar as dependências, para rodar o painel:
+### Como rodar localmente:
+1. Inicie a API do backend:
 ```bash
-python Dash_status.py
+python backend/api.py
 ```
-O painel estará disponível localmente, em geral no endereço `http://127.0.0.1:8050/`.
+*(A API ficará rodando em `http://127.0.0.1:5000/`)*
+
+2. Com a API rodando, abra o arquivo `frontend/index.html` diretamente no seu navegador, ou utilize extensões como o "Live Server" do VSCode.
+
+---
+
+*(Nota: O arquivo `Dash_status.py` é o script legado da versão antiga e não é mais utilizado na arquitetura atual).*
 
 ## Formatando Outras Planilhas para o Projeto
 

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Máquinas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Painel de Controle: Depreciação de Ativos</h1>
+            <p>Acompanhamento em tempo real do ciclo de vida das máquinas</p>
+        </header>
+
+        <!-- Filtros -->
+        <section class="filters-container" style="margin-bottom: 20px; display: flex; justify-content: flex-end; gap: 20px;">
+            <div>
+                <label for="depto-select" style="font-weight: 600; margin-right: 10px;">Departamento:</label>
+                <select id="depto-select" style="padding: 8px 16px; border-radius: 8px; background: var(--bg-panel); color: var(--text-primary); border: 1px solid var(--border-color); font-family: 'Inter', sans-serif;">
+                    <option value="todos">Todos</option>
+                </select>
+            </div>
+            <div>
+                <label for="bloco-select" style="font-weight: 600; margin-right: 10px;">Bloco:</label>
+                <select id="bloco-select" style="padding: 8px 16px; border-radius: 8px; background: var(--bg-panel); color: var(--text-primary); border: 1px solid var(--border-color); font-family: 'Inter', sans-serif;">
+                    <option value="todos">Todos</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Resumo de Prioridades -->
+        <section class="priority-container" style="margin-bottom: 30px; padding: 20px; background: var(--bg-panel); border-radius: 16px; border: 1px solid var(--border-color);">
+            <h3 style="margin-bottom: 15px; color: var(--text-primary); font-size: 1.1rem;">Resumo por Prioridade</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div class="priority-badge" style="background: rgba(239, 68, 68, 0.15); color: #FCA5A5; padding: 15px 20px; border-radius: 12px; border: 1px solid rgba(239,68,68,0.4); display: flex; flex-direction: column; align-items: flex-start; justify-content: center;">
+                    <div style="font-weight: 600; margin-bottom: 6px; font-size: 1.05rem;">
+                        0 - Crítica: <strong id="pri-0" style="font-size: 1.3rem; margin-left: 5px; color: #FECACA;">0</strong>
+                    </div>
+                    <span class="subtext" style="font-size: 0.8rem; opacity: 0.85; line-height: 1.3;">Cargos: Coordenador, Board<br>Situação: Máquina inusável</span>
+                </div>
+                <div class="priority-badge" style="background: rgba(234, 179, 8, 0.15); color: #FDE047; padding: 15px 20px; border-radius: 12px; border: 1px solid rgba(234,179,8,0.4); display: flex; flex-direction: column; align-items: flex-start; justify-content: center;">
+                    <div style="font-weight: 600; margin-bottom: 6px; font-size: 1.05rem;">
+                        1 - Média: <strong id="pri-1" style="font-size: 1.3rem; margin-left: 5px; color: #FEF08A;">0</strong>
+                    </div>
+                    <span class="subtext" style="font-size: 0.8rem; opacity: 0.85; line-height: 1.3;">Áreas: People, Financeiro<br>Cargos: Tech Lead</span>
+                </div>
+                <div class="priority-badge" style="background: rgba(16, 185, 129, 0.15); color: #6EE7B7; padding: 15px 20px; border-radius: 12px; border: 1px solid rgba(16,185,129,0.4); display: flex; flex-direction: column; align-items: flex-start; justify-content: center;">
+                    <div style="font-weight: 600; margin-bottom: 6px; font-size: 1.05rem;">
+                        2 - Baixa: <strong id="pri-2" style="font-size: 1.3rem; margin-left: 5px; color: #A7F3D0;">0</strong>
+                    </div>
+                    <span class="subtext" style="font-size: 0.8rem; opacity: 0.85; line-height: 1.3;">Área: Operação</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de KPIs (Cards) -->
+        <section class="kpi-grid" id="kpi-container">
+            <div class="card" id="card-depreciada" data-categoria="Já Depreciada">
+                <h4>Já Depreciadas</h4>
+                <h2 id="kpi-depreciada">...</h2>
+            </div>
+            <div class="card" id="card-este-ano" data-categoria="Deprecia este Ano">
+                <h4>Depreciam em 2026</h4>
+                <h2 id="kpi-este-ano">...</h2>
+            </div>
+            <div class="card" id="card-fora" data-categoria="Fora de depreciação">
+                <h4>Fora de Depreciação</h4>
+                <h2 id="kpi-fora">...</h2>
+            </div>
+            <div class="card" id="card-garantia" data-categoria="Na Garantia">
+                <h4>Na Garantia</h4>
+                <h2 id="kpi-garantia">...</h2>
+            </div>
+            <div class="card" id="card-sem-data" data-categoria="Sem Data Registrada">
+                <h4>Sem Data Registrada</h4>
+                <h2 id="kpi-sem-data">...</h2>
+            </div>
+        </section>
+
+        <!-- Grid Principal (Gráfico + Tabela) -->
+        <section class="main-grid">
+            
+            <!-- Gráfico -->
+            <div class="panel chart-panel">
+                <h3>Distribuição da Depreciação</h3>
+                <div class="chart-container">
+                    <canvas id="distribuicaoChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Tabela -->
+            <div class="panel table-panel">
+                <h3>Lista Detalhada de Ativos</h3>
+                <div class="table-responsive">
+                    <table id="tabela-ativos">
+                        <thead>
+                            <tr>
+                                <th>Tag</th>
+                                <th>Tipo</th>
+                                <th>Departamento</th>
+                                <th>Status</th>
+                                <th>Prioridade</th>
+                                <th>Classificação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-body">
+                            <!-- JS irá popular isso -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+        </section>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
